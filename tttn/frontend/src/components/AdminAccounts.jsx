@@ -31,22 +31,6 @@ const AdminAccounts = () => {
     }
   };
 
-  const handleToggleAdmin = async (customerId, currentStatus) => {
-    const action = currentStatus ? 'gỡ quyền admin' : 'cấp quyền admin';
-    if (!window.confirm(`Bạn có chắc chắn muốn ${action} cho người dùng này?`)) return;
-
-    setActionId(customerId);
-    try {
-      await customersAPI.toggleAdmin(customerId);
-      alert(`✅ Đã ${action} thành công!`);
-      await fetchCustomers();
-    } catch (error) {
-      alert('❌ Lỗi: ' + (error.response?.data?.message || error.message));
-    } finally {
-      setActionId(null);
-    }
-  };
-
   const handleToggleActive = async (customerId, currentStatus) => {
     const action = currentStatus ? 'vô hiệu hóa' : 'kích hoạt';
     if (!window.confirm(`Bạn có chắc chắn muốn ${action} tài khoản này?`)) return;
@@ -314,19 +298,6 @@ const AdminAccounts = () => {
                           title="Sửa thông tin"
                         >
                           <FaEdit className="inline" />
-                        </button>
-                        
-                        <button
-                          onClick={() => handleToggleAdmin(customer._id, customer.isAdmin)}
-                          disabled={actionId !== null}
-                          className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
-                            customer.isAdmin
-                              ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                              : 'bg-purple-600 text-white hover:bg-purple-700'
-                          }`}
-                          title={customer.isAdmin ? 'Gỡ quyền admin' : 'Cấp quyền admin'}
-                        >
-                          {customer.isAdmin ? 'Gỡ Admin' : 'Cấp Admin'}
                         </button>
                         
                         {!customer.isAdmin && (
